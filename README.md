@@ -81,20 +81,20 @@
 
 ### Гиперпараметры
 Для подбора использовался Grid Search с параметрами:
-  Контроль сложности модели и переобучения
-    "LGBMClassifier__num_leaves": [7, 15, 31],  # Максимальное количество листьев в дереве (влияет на сложность модели)
-    "LGBMClassifier__max_depth": [3, 5, 7, 9],     # Максимальная глубина дерева (ограничивает сложность)
-    "LGBMClassifier__min_child_samples": [5, 10, 20],  # Минимальное количество данных в листе (контроль переобучения)
+  1. Контроль сложности модели и переобучения
+    1.1 "LGBMClassifier__num_leaves": [7, 15, 31],  # Максимальное количество листьев в дереве (влияет на сложность модели)
+    1.2 "LGBMClassifier__max_depth": [3, 5, 7, 9],     # Максимальная глубина дерева (ограничивает сложность)
+    1.3 "LGBMClassifier__min_child_samples": [5, 10, 20],  # Минимальное количество данных в листе (контроль переобучения)
     
-  Скорость обучения и количество итераций бустинга
-    "LGBMClassifier__learning_rate": [0.01, 0.05, 0.1],  # Скорость обучения (шаг градиентного спуска)
-    "LGBMClassifier__n_estimators": [10, 20, 30, 40, 50, 100, 200],  # Количество деревьев в ансамбле
+  2. Скорость обучения и количество итераций бустинга
+    2.1 "LGBMClassifier__learning_rate": [0.01, 0.05, 0.1],  # Скорость обучения (шаг градиентного спуска)
+    2.2 "LGBMClassifier__n_estimators": [10, 20, 30, 40, 50, 100, 200],  # Количество деревьев в ансамбле
     
 Лучший набор параметров:
-  'LGBMClassifier__learning_rate': 0.05,
-  'LGBMClassifier__max_depth': 9,
-  'LGBMClassifier__min_child_samples': 10,
-  'LGBMClassifier__n_estimators': 200,
-  'LGBMClassifier__num_leaves': 31
+  1. 'LGBMClassifier__learning_rate': 0.05,
+  2. 'LGBMClassifier__max_depth': 9,
+  3. 'LGBMClassifier__min_child_samples': 10,
+  4. 'LGBMClassifier__n_estimators': 200,
+  5. 'LGBMClassifier__num_leaves': 31
 
 Это дало прирост 0.003 на все метрики кроме ROC AUC. 
